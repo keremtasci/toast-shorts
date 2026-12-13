@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Toast Short</title>
+<style>*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}svg{display:block}</style>
+<body><svg id="stage" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script>
+// Loads one short: engine/stage.html?s=02-born-a-goldfish
+const dir = '../shorts/' + new URLSearchParams(location.search).get('s') + '/';
+for (const src of ['../narrator/toast.js', dir + 'envelope.js', dir + 'words.js', 'short.js', dir + 'scene.js']) document.write(`<script src="${src}"><\/script>`);
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+# render leftovers
+stills/
+video-silent.mp4
+video-silent.mp4.json
+*_sheet.png
+__pycache__/

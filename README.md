@@ -1,0 +1,46 @@
+# Toast Shorts
+
+Born With Toast kanalının dikey kısa videoları: **"What if you were born...?"**, Toast anlatıyor.
+Her şey kodla çiziliyor, ses ElevenLabs'ten. Tasarım kuralları için: [DESIGN.md](DESIGN.md).
+
+| # | Short | Süre |
+|---|---|---|
+| 01 | [What if you were born a cat?](shorts/01-born-a-cat/short.mp4) (ilk test) | 12 sn |
+| 02 | [What if you were born a goldfish?](shorts/02-born-a-goldfish/short.mp4) | 39 sn |
+
+## Klasörler
+
+```
+narrator/toast.js        Toast (ana repodan, değiştirilmez)
+engine/short.js          ortak motor: kamera, sarsıntı, damga, altyazı, ilerleme çubuğu, kare çizimi
+engine/stage.html        bir short'u tarayıcıda açar: stage.html?s=02-born-a-goldfish
+engine/render.mjs        headless Edge ile kare kare render (sessiz video)
+engine/finish.mjs        ses miksi: anlatım + kısık müzik + efektler, -14 LUFS
+engine/envelope.mjs      Toast'un ağız hareketi için ses seviyesi
+engine/words.py          kelime zamanları (faster-whisper, yerel ve bedava)
+shorts/NN-isim/          her short: script.txt, scene.js, audio/, words.js, envelope.js, short.mp4
+```
+
+## Yeni bir Short yapmak
+
+Windows'ta gerekenler: Node 18+, Python 3.10+, FFmpeg, Microsoft Edge, `pip install faster-whisper`.
+Müzik bu repoda yok: repo ana `toast` reposunun içindeyse `../library/youtube-audio-library` bulunur, değilse `MUSIC_DIR` ayarlanır.
+
+1. `shorts/03-isim/script.txt`: senaryo, yönlendirmeler köşeli parantezle (`[amazed]`).
+2. ElevenLabs: Killian ile `audio/voice.mp3`, efektler `audio/<isim>.mp3`.
+3. Kelime zamanları ve ağız hareketi:
+   ```
+   python engine/words.py shorts/03-isim
+   node engine/envelope.mjs shorts/03-isim
+   ```
+4. `scene.js`: `SHORT = { duration, music, gain, captionY, init(), shots(), sfx(), captions(t) }`. Örnek için `02-born-a-goldfish`.
+5. Önizleme kareleri, sonra tam render ve miks:
+   ```
+   node engine/render.mjs shorts/03-isim --stills 1,5,10,20
+   node engine/render.mjs shorts/03-isim
+   node engine/finish.mjs shorts/03-isim
+   ```
+6. Kontrol (isteğe bağlı, [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) ile):
+   `python ~/.claude/skills/ffmpeg-skill/scripts/check.py shorts/03-isim/short.mp4 --platform shorts`
+
+Zamanlar hep kelimelere bağlı (`cue('castle', 1)` = ikinci "castle"), yeni bir ses kaydı için sadece `words.js` ve `envelope.js` yeniden üretilir.
