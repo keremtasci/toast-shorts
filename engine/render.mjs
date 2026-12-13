@@ -10,7 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url)), [, , shortArg, mode, stillArg] = process.argv, short = resolve(shortArg), FPS = 24, WORKERS = 8;
 const target = mode === "--stills" ? mode : join(short, "video-silent.mp4");
 const FF = process.env.FFMPEG || "ffmpeg";
-const edge = [`${process.env['ProgramFiles(x86)']}\\Microsoft\\Edge\\Application\\msedge.exe`, `${process.env.ProgramFiles}\\Microsoft\\Edge\\Application\\msedge.exe`].find(existsSync);
+const edge = [process.env.BROWSER, `${process.env['ProgramFiles(x86)']}\\Microsoft\\Edge\\Application\\msedge.exe`, `${process.env.ProgramFiles}\\Microsoft\\Edge\\Application\\msedge.exe`, `${process.env.ProgramFiles}\\Google\\Chrome\\Application\\chrome.exe`].filter(Boolean).find(existsSync);
 
 async function openPage() {
   const dir = mkdtempSync(join(tmpdir(), 'toast-render-'));
