@@ -9,6 +9,9 @@ Her şey kodla çiziliyor, ses ElevenLabs'ten. Tasarım kuralları için: [DESIG
 | 02 | [What if you were born a goldfish?](shorts/02-born-a-goldfish/short.mp4) | 39 sn |
 | 03 | [What if you were born a snowflake?](shorts/03-born-a-snowflake/short.mp4) | 36 sn |
 | 04 | [What if you were born a smartphone?](shorts/04-born-a-smartphone/short.mp4) | 37 sn |
+| 05 | [What if you were born a pizza slice?](shorts/05-born-a-pizza-slice/short.mp4) | 34 sn |
+| 06 | [What if you were born a balloon?](shorts/06-born-a-balloon/short.mp4) | 33 sn |
+| 07 | [What if you were born a key?](shorts/07-born-a-key/short.mp4) | 29 sn |
 
 ## Klasörler
 
@@ -28,21 +31,21 @@ shorts/NN-isim/          her short: script.txt, scene.js, audio/, words.js, enve
 Windows'ta gerekenler: Node 18+, Python 3.10+, FFmpeg, Microsoft Edge (Edge açılmazsa `BROWSER` ortam değişkeniyle Chrome yolu verilir), `pip install faster-whisper`.
 Müzik bu repoda yok: repo ana `toast` reposunun içindeyse `../library/youtube-audio-library` bulunur, değilse `MUSIC_DIR` ayarlanır.
 
-1. `shorts/05-isim/script.txt`: senaryo, yönlendirmeler köşeli parantezle (`[amazed]`).
+1. `shorts/08-isim/script.txt`: senaryo, yönlendirmeler köşeli parantezle (`[amazed]`).
 2. ElevenLabs: Killian ile `audio/voice.mp3`, efektler `audio/<isim>.mp3`.
 3. Kelime zamanları ve ağız hareketi:
    ```
-   python engine/words.py shorts/05-isim
-   node engine/envelope.mjs shorts/05-isim
+   python engine/words.py shorts/08-isim
+   node engine/envelope.mjs shorts/08-isim
    ```
 4. `scene.js`: `SHORT = { duration, music, gain, captionY, init(), shots(), sfx(), captions(t) }`. Örnek için `02-born-a-goldfish`.
 5. Önizleme kareleri, sonra tam render ve miks:
    ```
-   node engine/render.mjs shorts/05-isim --stills 1,5,10,20
-   node engine/render.mjs shorts/05-isim
-   node engine/finish.mjs shorts/05-isim
+   node engine/render.mjs shorts/08-isim --stills 1,5,10,20
+   node engine/render.mjs shorts/08-isim
+   node engine/finish.mjs shorts/08-isim
    ```
 6. Kontrol (isteğe bağlı, [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) ile):
-   `python ~/.claude/skills/ffmpeg-skill/scripts/check.py shorts/05-isim/short.mp4 --platform shorts`
+   `python ~/.claude/skills/ffmpeg-skill/scripts/check.py shorts/08-isim/short.mp4 --platform shorts`
 
 Zamanlar hep kelimelere bağlı (`cue('castle', 1)` = ikinci "castle"), yeni bir ses kaydı için sadece `words.js` ve `envelope.js` yeniden üretilir.
