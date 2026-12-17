@@ -18,6 +18,7 @@ Her şey kodla çiziliyor, ses ElevenLabs'ten. Tasarım kuralları için: [DESIG
 | 11 | [What if you were born a zombie?](shorts/11-born-a-zombie/short.mp4) | 30 sn |
 | 12 | [What if you were born the tooth fairy?](shorts/12-born-the-tooth-fairy/short.mp4) | 29 sn |
 | 13 | [What if you were born a vampire?](shorts/13-born-a-vampire/short.mp4) | 31 sn |
+| 14 | [1% battery. Nobody move.](shorts/14-one-percent/short.mp4) (yeni açılış denemesi, kahraman Toast) | 25 sn |
 
 ## Klasörler
 
