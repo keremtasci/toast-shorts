@@ -19,6 +19,12 @@ Her şey kodla çiziliyor, ses ElevenLabs'ten. Tasarım kuralları için: [DESIG
 | 12 | [What if you were born the tooth fairy?](shorts/12-born-the-tooth-fairy/short.mp4) | 29 sn |
 | 13 | [What if you were born a vampire?](shorts/13-born-a-vampire/short.mp4) | 31 sn |
 | 14 | [1% battery. Nobody move.](shorts/14-one-percent/short.mp4) (yeni açılış denemesi, kahraman Toast) | 25 sn |
+| 15 | [What if you were born a TV remote?](shorts/15-born-a-remote/short.mp4) | 25 sn |
+| 16 | [What if you were born a phone charger?](shorts/16-born-a-charger/short.mp4) | 25 sn |
+| 17 | [What if you were born a hair tie?](shorts/17-born-a-hair-tie/short.mp4) | 27 sn |
+| 18 | [What if you were born into a samurai family?](shorts/18-born-a-samurai/short.mp4) | 29 sn |
+| 19 | [What if you were born a billionaire's kid?](shorts/19-born-a-billionaire-kid/short.mp4) | 28 sn |
+| 20 | [What if you were born into a royal family?](shorts/20-born-a-royal/short.mp4) | 28 sn |
 
 ## Klasörler
 
