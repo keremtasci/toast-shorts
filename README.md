@@ -25,6 +25,9 @@ Her şey kodla çiziliyor, ses ElevenLabs'ten. Tasarım kuralları için: [DESIG
 | 18 | [What if you were born into a samurai family?](shorts/18-born-a-samurai/short.mp4) | 29 sn |
 | 19 | [What if you were born a billionaire's kid?](shorts/19-born-a-billionaire-kid/short.mp4) | 28 sn |
 | 20 | [What if you were born into a royal family?](shorts/20-born-a-royal/short.mp4) | 28 sn |
+| 21 | [What if you were born a microwave?](shorts/21-born-a-microwave/short.mp4) | 32 sn |
+| 22 | [What if you were born a Christmas tree?](shorts/22-born-a-christmas-tree/short.mp4) | 28 sn |
+| 23 | [What if you were born a fridge light?](shorts/23-born-a-fridge-light/short.mp4) | 32 sn |
 
 ## Klasörler
 
